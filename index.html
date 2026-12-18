@@ -1,847 +1,448 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow, noai, noarchive, noimageai">
-    <meta name ="tdm-reservation" content="1">
-    <title>Illanghkumaran Thiruvalluvan | Cloud Infrastructure & Automation Engineer </title>
-    <style>
-        :root {
-            --bg-dark: #070f1e;
-            --bg-card: rgba(17, 30, 53, 0.65);
-            --accent-cyan: #00f2fe;
-            --accent-blue: #4facfe;
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --border-glow: rgba(0, 242, 254, 0.12);
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.5;
-            overflow-x: hidden;
-        }
-
-        /* Premium Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-dark); }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-
-        /* Fixed Navigation */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(7, 15, 30, 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .nav-tier {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 70px;
-        }
-
-        .nav-logo {
-            font-weight: 800;
-            font-size: 1.3rem;
-            letter-spacing: 1px;
-            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            margin-left: 24px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-cyan);
-        }
-
-        /* Optimized Hero Layout */
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-top: 100px;
-            padding-bottom: 20px;
-        }
-
-        .hero-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-        }
-
-        .hero-content {
-            flex: 1;
-        }
-
-        /* Passport Photo Frame */
-        .hero-image-frame {
-            position: relative;
-            flex-shrink: 0;
-        }
-
-        .passport-photo {
-            width: 260px;
-            height: 320px;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 2px solid rgba(0, 242, 254, 0.5);
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.15);
-            transition: var(--transition);
-        }
-
-        .hero-image-frame::after {
-            content: '';
-            position: absolute;
-            top: -8px;
-            left: -8px;
-            right: 8px;
-            bottom: 8px;
-            border: 2px solid rgba(79, 172, 254, 0.25);
-            border-radius: 12px;
-            z-index: -1;
-            transition: var(--transition);
-        }
-
-        .hero-image-frame:hover .passport-photo {
-            transform: scale(1.03) rotate(1deg);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 30px rgba(0, 242, 254, 0.4);
-        }
-
-        .hero-badge {
-            background: rgba(0, 242, 254, 0.08);
-            color: var(--accent-cyan);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            width: fit-content;
-            margin-bottom: 15px;
-            border: 1px solid rgba(0, 242, 254, 0.15);
-        }
-
-        .hero-title {
-            font-size: 3.4rem;
-            font-weight: 800;
-            line-height: 1.1;
-            color: #ffffff;
-        }
-
-        .hero-gradient-text {
-            background: linear-gradient(to right, var(--accent-cyan), var(--accent-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-tagline {
-            font-size: 1.6rem;
-            color: var(--text-muted);
-            margin-top: 5px;
-            font-weight: 600;
-        }
-
-        .hero-desc {
-            max-width: 650px;
-            margin: 15px 0 25px 0;
-            font-size: 1.1rem;
-            color: var(--text-muted);
-        }
-
-        /* Recruiter Hooks Matrix */
-        .recruiter-hooks {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 30px;
-        }
-
-        .hook-tag {
-            background: rgba(17, 30, 53, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            color: #ffffff;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .hook-tag:hover {
-            border-color: var(--accent-cyan);
-            background: rgba(0, 242, 254, 0.03);
-            transform: scale(1.02);
-        }
-
-        .hook-tag span { color: var(--accent-cyan); font-weight: 600; }
-
-        /* Dynamic Button Micro-Effects */
-        .btn-group {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
-            color: #070f1e;
-            padding: 14px 32px;
-            border-radius: 6px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: var(--transition);
-            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.45);
-            filter: brightness(1.1);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--accent-cyan);
-            border: 1px solid rgba(0, 242, 254, 0.4);
-            padding: 13px 30px;
-            border-radius: 6px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(0, 242, 254, 0.06);
-            border-color: var(--accent-cyan);
-            transform: translateY(-2px);
-        }
-
-        .btn-social {
-            background: rgba(17, 30, 53, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-main);
-            padding: 13px 20px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-social:hover {
-            border-color: var(--accent-cyan);
-            color: var(--accent-cyan);
-            background: rgba(0, 242, 254, 0.05);
-            transform: translateY(-2px);
-        }
-
-        /* Compact Metrics Strip */
-        .stats-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            margin-top: 40px;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid var(--border-glow);
-            padding: 18px;
-            border-radius: 8px;
-            text-align: center;
-            transition: var(--transition);
-        }
-
-        .stat-card:hover {
-            border-color: rgba(0, 242, 254, 0.3);
-            background: rgba(17, 30, 53, 0.8);
-            transform: translateY(-3px);
-        }
-
-        .stat-num {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            margin-top: 3px;
-        }
-
-        section {
-            padding: 55px 0;
-        }
-
-        .sec-title {
-            font-size: 1.8rem;
-            color: #ffffff;
-            margin-bottom: 30px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .sec-title::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 0;
-            width: 40px;
-            height: 2.5px;
-            background: var(--accent-cyan);
-        }
-
-        .skills-grid, .project-cards, .cert-grid {
-            display: grid;
-            gap: 20px;
-        }
-
-        .skills-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-        .project-cards { grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); }
-        .cert-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-
-        .skill-box, .project-card, .cert-link-wrapper {
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            border-radius: 8px;
-            transition: var(--transition);
-        }
-
-        /* Interactive Certification Card Styling */
-        .cert-link-wrapper {
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-
-        .cert-card {
-            padding: 18px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            height: 100%;
-        }
-
-        .cert-verify-badge {
-            margin-left: auto;
-            font-family: monospace;
-            font-size: 0.75rem;
-            color: var(--accent-cyan);
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            padding: 2px 6px;
-            border-radius: 4px;
-            opacity: 0.7;
-            transition: var(--transition);
-        }
-
-        .skill-box { padding: 25px; }
-        .project-card { padding: 25px; }
-
-        .skill-box:hover, .project-card:hover, .cert-link-wrapper:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 242, 254, 0.35);
-            background: rgba(21, 38, 66, 0.8);
-            box-shadow: 0 12px 30px rgba(0, 242, 254, 0.08);
-        }
-
-        .cert-link-wrapper:hover .cert-verify-badge {
-            opacity: 1;
-            background: rgba(0, 242, 254, 0.1);
-            border-color: var(--accent-cyan);
-        }
-
-        .skill-box h3, .project-card h3 {
-            color: #ffffff;
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
-        .project-card p {
-            line-height: 1.6;
-        }
-
-        .project-card ul {
-            margin-left: 15px;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .project-card ul li {
-            margin-bottom: 5px;
-        }
-
-        .tag-pool { display: flex; flex-wrap: wrap; gap: 8px; }
-
-        .tag {
-            background: rgba(30, 41, 59, 0.5);
-            color: var(--text-main);
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            border: 1px solid rgba(255,255,255,0.04);
-            font-family: monospace;
-        }
-
-        .tag-pool-project {
-            margin-top: auto;
-        }
-
-        .tag-highlight { 
-            border-color: rgba(0, 242, 254, 0.25); 
-            color: var(--accent-cyan); 
-            background: rgba(0, 242, 254, 0.02);
-        }
-
-        /* Timeline Layout */
-        .timeline { position: relative; max-width: 900px; }
-
-        .timeline-item { position: relative; padding-left: 30px; margin-bottom: 35px; }
-
-        .timeline-item::before {
-            content: ''; position: absolute; left: 0; top: 6px; width: 10px; height: 10px;
-            border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan);
-        }
-
-        .timeline-item::after {
-            content: ''; position: absolute; left: 4px; top: 22px; width: 2px; height: calc(100% + 20px); background: #162235;
-        }
-
-        .timeline-item:last-child::after { display: none; }
-
-        .time-meta { font-family: monospace; color: var(--accent-cyan); font-size: 0.85rem; margin-bottom: 3px; }
-
-        .role-title { font-size: 1.4rem; color: #ffffff; font-weight: 700; }
-
-        .company-meta { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; margin-bottom: 10px; }
-
-        .bullet-list li { position: relative; padding-left: 18px; margin-bottom: 8px; color: var(--text-muted); list-style: none; font-size: 0.95rem; }
-
-        .bullet-list li::before { content: "▹"; position: absolute; left: 0; color: var(--accent-cyan); }
-
-        /* Conversion Panel */
-        .recruiter-panel {
-            background: linear-gradient(135deg, #0e1626 0%, #030814 100%);
-            border: 1px solid rgba(0, 242, 254, 0.3);
-            padding: 45px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-
-        .recruiter-panel h2 { font-size: 2.2rem; color: #ffffff; margin-bottom: 12px; }
-
-        .recruiter-panel p { max-width: 650px; margin: 0 auto 25px auto; color: var(--text-muted); }
-
-        footer { text-align: center; padding: 40px 0; border-top: 1px solid #162235; color: var(--text-muted); font-size: 0.85rem; }
-
-        @media (max-width: 992px) {
-            .hero-wrapper { flex-direction: column-reverse; text-align: center; justify-content: center; padding-top: 100px; gap: 30px; }
-            .hero-badge { margin: 0 auto 15px auto; }
-            .recruiter-hooks { justify-content: center; }
-            .btn-group { justify-content: center; }
-            .nav-links { display: none; }
-            section { padding: 40px 0; }
-        }
-
-        @media (max-width: 768px) {
-            .hero-title { font-size: 2.4rem; }
-            .container { padding: 0 20px; }
-        }
-    </style>
-</head>
-<!-- Floating Chat Button -->
-<div id="chat-widget-button" onclick="toggleChat()">
-  💬 Chat with Me
-</div>
-
-<!-- Chat Window -->
-<div id="chat-widget-container" class="chat-hidden">
-  <div class="chat-header">
-    <span>Illanghkumaran's Assistant</span>
-    <span style="cursor:pointer;" onclick="toggleChat()">✕</span>
-  </div>
-  <div class="chat-body" id="chatBody">
-    <div class="chat-msg bot">
-      Hi! 👋 I'm Illanghkumaran's assistant. How can I help you today?
-    </div>
-    <!-- Quick Action Chips for Recruiters -->
-    <div class="options-container" id="chipOptions">
-      <button onclick="handleOption('skills')">🛠️ What are his top skills?</button>
-      <button onclick="handleOption('contact')">✉️ How can I contact him?</button>
-      <button onclick="handleOption('experience')">📄 Work & Research Experience</button>
-      <button onclick="handleOption('message')">📝 Leave a message for him</button>
-    </div>
-  </div>
-</div>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illanghkumaran Thiruvalluvan | Cloud Infrastructure & Automation Engineer</title>
+<meta name="description" content="Cloud Infrastructure & Automation Engineer with 6+ years at Tata Consultancy Services. Terraform, Kubernetes (AKS), Azure DevOps, GitOps and platform security. AZ-400 and AZ-104 certified.">
+<meta property="og:title" content="Illanghkumaran Thiruvalluvan | Cloud Infrastructure & Automation Engineer">
+<meta property="og:description" content="50+ cloud environments delivered, 75% faster provisioning, 99.95% uptime. Open to senior DevOps, Platform and SRE roles.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  /* Floating Widget Styling */
-  #chat-widget-button {
-    position: fixed; bottom: 20px; right: 20px;
-    background: #007bff; color: white; padding: 12px 20px;
-    border-radius: 25px; font-weight: bold; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 9999;
-  }
-  #chat-widget-container {
-    position: fixed; bottom: 80px; right: 20px;
-    width: 340px; height: 450px; background: white;
-    border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    display: flex; flex-direction: column; overflow: hidden;
-    z-index: 9999; transition: all 0.3s ease;
-  }
-  .chat-hidden { display: none !important; }
-  .chat-header {
-    background: #007bff; color: white; padding: 12px 16px;
-    font-weight: bold; display: flex; justify-content: space-between;
-  }
-  .chat-body { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-  .chat-msg { padding: 8px 12px; border-radius: 12px; font-size: 13px; max-width: 85%; line-height: 1.4; }
-  .chat-msg.bot { background: #f0f2f5; color: #333; align-self: flex-start; }
-  .chat-msg.user { background: #007bff; color: white; align-self: flex-end; }
-  .options-container { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-  .options-container button {
-    background: #e7f1ff; color: #007bff; border: 1px solid #b6d4fe;
-    padding: 8px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 12px;
-  }
-  .options-container button:hover { background: #007bff; color: white; }
+:root{
+  --ink:#0E2233; --ink-2:#34495C; --paper:#F7F8FA; --white:#fff;
+  --steel:#2F6190; --steel-soft:#E6EEF6; --line:#D9DFE6; --signal:#1F9D6B; --signal-soft:#E3F4EC;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#EAF0F6; --ink-2:#AEBDCB; --paper:#0C1722; --white:#122231; --steel:#6FA6D8; --steel-soft:#173048; --line:#233648; --signal:#3CC48F; --signal-soft:#123A2E;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--steel);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--serif);font-weight:600;text-decoration:none;font-size:18px}
+.links{display:flex;gap:28px;align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--ink-2)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--ink);transition:background .15s,color .15s}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--steel);border-color:var(--steel);color:#fff}
+.btn.ghost:hover{background:var(--steel-soft)}
+.links .btn{padding:8px 16px;color:var(--paper)}
+.links .btn:hover{color:#fff}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.award{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink-2);border:1px solid var(--line);background:var(--white);padding:6px 14px;border-radius:999px;margin-bottom:24px}
+.award i{width:8px;height:8px;border-radius:50%;background:var(--signal);display:inline-block}
+h1{font-size:clamp(40px,6vw,68px);margin-bottom:12px}
+.role{font-size:clamp(20px,2.4vw,26px);color:var(--steel);font-family:var(--serif);font-weight:500;margin-bottom:22px}
+.lede{max-width:56ch;color:var(--ink-2);margin-bottom:32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.portrait{position:relative;justify-self:end;width:100%;max-width:340px}
+.portrait .frame{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--steel-soft);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--serif);font-size:72px;color:var(--steel)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.status{position:absolute;left:-28px;bottom:28px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:12px 16px;box-shadow:0 8px 24px rgba(14,34,51,.12);font-size:14px}
+.status b{display:block;font-family:var(--serif);font-size:24px;color:var(--signal);line-height:1.1}
+
+/* metrics */
+.metrics{background:var(--ink);color:var(--paper)}
+@media (prefers-color-scheme:dark){.metrics{background:var(--white);border-block:1px solid var(--line);color:var(--ink)}}
+.metrics .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.metric{padding:36px 24px;border-left:1px solid rgba(255,255,255,.16)}
+.metric:first-child{border-left:0;padding-left:0}
+@media (prefers-color-scheme:dark){.metric{border-left-color:var(--line)}}
+.metric b{display:block;font-family:var(--serif);font-size:clamp(32px,4vw,46px);font-weight:600;line-height:1}
+.metric span{display:block;margin-top:10px;font-size:15px;opacity:.8}
+
+/* sections */
+section{padding:88px 0}
+.head{max-width:640px;margin-bottom:44px}
+.head h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+.head p{color:var(--ink-2)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about p{color:var(--ink-2);margin-bottom:16px}
+.offer{display:grid;gap:14px}
+.offer div{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px 22px;border-left:4px solid var(--steel)}
+.offer h3{font-size:19px;margin-bottom:4px}
+.offer p{margin:0;font-size:15px}
+
+/* skills */
+.skills{background:var(--white);border-block:1px solid var(--line)}
+.skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.skill-cols h3{font-size:21px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{list-style:none;font-size:14px;background:var(--steel-soft);color:var(--ink);padding:6px 12px;border-radius:5px}
+
+/* experience */
+.role-card{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.role-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 32px;border-bottom:1px solid var(--line)}
+.role-top h3{font-size:26px}
+.role-top p{color:var(--ink-2)}
+.when{font-size:14px;color:var(--steel);font-weight:500;background:var(--steel-soft);padding:6px 14px;border-radius:999px;align-self:flex-start}
+.wins{display:grid;grid-template-columns:1fr 1fr}
+.win{padding:26px 32px;border-bottom:1px solid var(--line)}
+.win:nth-child(odd){border-right:1px solid var(--line)}
+.win:nth-last-child(-n+2){border-bottom:0}
+.win .n{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--signal)}
+.win h4{font-size:16px;margin:2px 0 6px;font-weight:600}
+.win p{font-size:15px;color:var(--ink-2)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:32px;display:flex;flex-direction:column}
+.card h3{font-size:23px;margin-bottom:16px}
+.card ul{padding-left:18px;color:var(--ink-2);font-size:15px;margin-bottom:20px}
+.card li{margin-bottom:8px}
+.result{margin-top:auto;background:var(--signal-soft);color:var(--ink);border-radius:6px;padding:12px 14px;font-size:15px;font-weight:500;margin-bottom:16px}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cert{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:24px;text-decoration:none;display:block;transition:border-color .15s}
+.cert:hover{border-color:var(--steel)}
+.cert small{color:var(--steel);font-weight:500}
+.cert h3{font-size:19px;margin:6px 0 8px}
+.cert span{font-size:14px;color:var(--ink-2)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--paper);text-align:left}
+@media (prefers-color-scheme:dark){.contact{background:var(--white);border-top:1px solid var(--line);color:var(--ink)}}
+.contact .grid{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center}
+.contact h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+.contact p{opacity:.85;max-width:52ch}
+.contact .btn.primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.contact .btn.primary:hover{background:var(--steel);color:#fff;border-color:var(--steel)}
+.contact .btn.ghost{color:inherit;border-color:currentColor}
+.contact .btn.ghost:hover{background:rgba(255,255,255,.1)}
+.reach{display:grid;gap:10px}
+.reach .btn{text-align:center}
+footer{padding:28px 0;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:860px){
+  .links a:not(.btn){display:none}
+  .hero-grid,.about,.contact .grid,.proj{grid-template-columns:1fr}
+  .portrait{justify-self:start;max-width:280px}
+  .status{left:auto;right:-8px}
+  .metrics .wrap{grid-template-columns:1fr 1fr}
+  .metric:nth-child(3){border-left:0;padding-left:0}
+  .skill-cols,.certs{grid-template-columns:1fr}
+  .wins{grid-template-columns:1fr}
+  .win:nth-child(odd){border-right:0}
+  .win:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .win:last-child{border-bottom:0}
+  section{padding:64px 0}
+}
+/* chatbot */
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:14px 20px;font:500 15px var(--sans);cursor:pointer;box-shadow:0 8px 24px rgba(14,34,51,.25)}
+.chat-fab:hover{background:var(--steel);color:#fff}
+.chat-panel{position:fixed;right:20px;bottom:84px;z-index:30;width:370px;max-width:calc(100vw - 40px);height:540px;max-height:calc(100vh - 110px);background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 48px rgba(14,34,51,.25);display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--ink);color:var(--paper)}
+.chat-head strong{font-family:var(--serif);font-size:16px;display:block}
+.chat-head small{opacity:.75;font-size:13px}
+.chat-head button{background:none;border:0;color:inherit;font-size:22px;cursor:pointer;line-height:1;padding:4px 8px}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.msg{max-width:88%;padding:10px 14px;border-radius:10px;line-height:1.5;white-space:pre-line}
+.msg.bot{background:var(--steel-soft);align-self:flex-start;border-bottom-left-radius:2px}
+.msg.me{background:var(--ink);color:var(--paper);align-self:flex-end;border-bottom-right-radius:2px}
+.msg a{color:var(--steel);font-weight:500}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.quick button{font:14px var(--sans);background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.quick button:hover{border-color:var(--steel);background:var(--steel-soft)}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;font:15px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);min-width:0}
+.chat-form button{font:500 15px var(--sans);background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:0 16px;cursor:pointer}
+.chat-form button:hover{background:var(--steel);color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-
-<script>
-  function toggleChat() {
-    const container = document.getElementById("chat-widget-container");
-    container.classList.toggle("chat-hidden");
-  }
-
-  function handleOption(option) {
-    const chatBody = document.getElementById("chatBody");
-    
-    if (option === 'skills') {
-      appendMsg("What are his top skills?", "user");
-      appendMsg("Illanghkumaran specializes in Infrastructure Automation, Cloud Computing, and DevOps Practices.", "bot");
-    } else if (option === 'experience') {
-      appendMsg("Tell me about his experience.", "user");
-      appendMsg("He has experience in Web Hosting, Server Management, and Devops Automation.", "bot");
-    } else if (option === 'contact') {
-      appendMsg("How can I contact him?", "user");
-      appendMsg("You can reach him via LinkedIn, or direct email from the contact section below.", "bot");
-    } else if (option === 'message') {
-      appendMsg("I'd like to leave a message.", "user");
-      appendMsg("Great! Please click his LinkedIn or Email link in the footer to get in touch directly.", "bot");
-    }else {
-      appendMsg("I'm sorry, I didn't understand that.", "bot");
-    }
-  }
-
-  function appendMsg(text, sender) {
-    const chatBody = document.getElementById("chatBody");
-    const msg = document.createElement("div");
-    msg.className = `chat-msg ${sender}`;
-    msg.innerText = text;
-    chatBody.appendChild(msg);
-    chatBody.scrollTop = chatBody.scrollHeight;
-  }
-</script>
-
+</head>
 <body>
 
-    <!-- Global Navigation -->
-    <header>
-        <div class="container nav-tier">
-            <div class="nav-logo">IT. DEVOPS</div>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
-                <a href="https://www.linkedin.com/in/illanghkumaranthiruvalluvan/" target="_blank">LinkedIn</a>
-                <a href="https://github.com/thiruvalluvanillanghkumaran" target="_blank">GitHub</a>
-                <a href="#contact" style="color: var(--accent-cyan); border: 1px solid rgba(0, 242, 254, 0.4); padding: 5px 14px; border-radius: 4px; margin-left: 20px;">Hire Me</a>
-            </div>
-        </div>
-    </header>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top">Illanghkumaran Thiruvalluvan</a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a class="btn primary" href="#contact">Hire me</a>
+      </div>
+    </nav>
+  </div>
+</header>
 
-    <div class="container">
-
-        <!-- Compressed Hero Stage -->
-        <section class="hero" id="about">
-            <div class="hero-wrapper">
-                <div class="hero-content">
-                    <div class="hero-badge">Top Performer Award Recipient (TCS)</div>
-                    <h1 class="hero-title">ILLANGHKUMARAN</h1>
-                    <h1 class="hero-title hero-gradient-text">THIRUVALLUVAN</h1>
-                    <h2 class="hero-tagline">Cloud Infrastructure & Automation Engineer</h2>
-                    <p class="hero-desc">
-                        Over 6+ years of cloud engineering excellence at <strong>Tata Consultancy Services</strong> designing infrastructure automation, modernizing architectures with cloud-agnostic clusters, IIS website Handling and building robust enterprise systems.
-                    </p>
-
-                    <!-- Strategic Recruiter Conversion Tags -->
-                    <div class="recruiter-hooks">
-                        <div class="hook-tag">⚡ <span>Enterprise Scale:</span> 50+ Multi-Tier Cloud Topologies</div>
-                        <div class="hook-tag">📈 <span>Efficiency:</span> -75% Provisioning Delays</div>
-                        <div class="hook-tag">🛡️ <span>Resilience:</span> 99.95% High Availability Up-Time</div>
-                        <div class="hook-tag">💰 <span>Cloud Economics:</span> -15% Cloud Overhead Cost</div>
-                    </div>
-                    
-                    <div class="btn-group">
-                        <a href="mailto:illangh.thiru@gmail.com?subject=Schedule Technical Interview - Illanghkumaran&body=Hi Illanghkumaran,%0D%0A%0D%0AWe reviewed your cloud engineering profile and would love to initiate technical interview rounds for a DevOps opening at our company.%0D%0A%0D%0ABest Regards," class="btn-secondary">
-                            ✉️ Fast-Track Interview Loop
-                        </a>
-                        <a href="https://www.linkedin.com/in/illanghkumaranthiruvalluvan/" target="_blank" class="btn-social">
-                            💼 LinkedIn
-                        </a>
-                        <a href="https://github.com/thiruvalluvanillanghkumaran" target="_blank" class="btn-social">
-                            💻 GitHub
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Profile Photo Frame -->
-                <div class="hero-image-frame">
-                    <img src="image.jpg" alt="Illanghkumaran Thiruvalluvan Profile Headshot" class="passport-photo">
-                </div>
-            </div>
-
-            <!-- Dynamic Metric Strip -->
-            <div class="stats-strip">
-                <div class="stat-card">
-                    <div class="stat-num" style="color: var(--accent-cyan);">6+ Yrs</div>
-                    <div class="stat-label">Enterprise Experience</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num" style="color: #38bdf8;">-75%</div>
-                    <div class="stat-label">Infra Provisioning Time</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num" style="color: #34d399;">99.95%</div>
-                    <div class="stat-label">High-Availability Uptime</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-num" style="color: #f43f5e;">100%</div>
-                    <div class="stat-label">Outage Prevention (SSL)</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skill Ecosystem Section -->
-        <section id="skills">
-            <h2 class="sec-title">Core Competencies</h2>
-            <div class="skills-grid">
-                <div class="skill-box">
-                    <h3>☁️ Cloud & Architecture</h3>
-                    <div class="tag-pool">
-                        <span class="tag tag-highlight">Kubernetes (AKS)</span>
-                        <span class="tag tag-highlight">Multi-Cloud Infrastructure</span>
-                        <span class="tag">Hybrid Integration</span>
-                        <span class="tag">Systems Architecture</span>
-                        <span class="tag">App Services</span>
-                    </div>
-                </div>
-                <div class="skill-box">
-                    <h3>⚡ DevOps & IaC</h3>
-                    <div class="tag-pool">
-                        <span class="tag tag-highlight">Terraform</span>
-                        <span class="tag tag-highlight">GitOps Architecture</span>
-                        <span class="tag">Azure Pipelines</span>
-                        <span class="tag">GitHub Actions</span>
-                        <span class="tag">Docker</span>
-                        <span class="tag">PowerShell / Python</span>
-                    </div>
-                </div>
-                <div class="skill-box">
-                    <h3>🛡️ Security & Systems</h3>
-                    <div class="tag-pool">
-                        <span class="tag tag-highlight">Cloudflare WAF</span>
-                        <span class="tag tag-highlight">IIS Web Server</span>
-                        <span class="tag">Venafi / Sectigo PKI</span>
-                        <span class="tag">Grafana</span>
-                        <span class="tag">Windows Server</span>
-                        <span class="tag">Log Analytics</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Chronological Engineering Experience -->
-        <section id="experience">
-            <h2 class="sec-title">Professional Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="time-meta">Feb 2020 – Present</div>
-                    <div class="role-title">Platform & Infrastructure Automation Engineer</div>
-                    <div class="company-meta">Tata Consultancy Services (Chennai, India)</div>
-                    <ul class="bullet-list">
-                        <li><strong>Cloud Infrastructure Engineering:</strong> Designed and provisioned 50+ modular enterprise multi-tier cloud environments utilizing reusable, cloud-agnostic Terraform blueprints, accelerating infrastructure orchestration delivery times by 75%.</li>
-                        <li><strong>Container & Cluster Orchestration:</strong> Spearheaded the architectural migration of 15+ legacy on-premises applications to managed Kubernetes clusters; engineered dynamic Horizontal Pod Autoscaler (HPA) baselines sustaining 200% traffic spikes with zero service degradation while accelerating API response times by 20%.</li>
-                        <li><strong>Continuous Delivery & Pipeline Design:</strong> Automated resilient end-to-end YAML-based declarative CI/CD engines for microservices architectures, compressing deployment lifecycles from 2 hours down to 15 minutes (an 87.5% operational reduction).</li>
-                        <li><strong>GitOps & Production Governance:</strong> Enforced strict, pull-request-driven GitOps workflows for systemic state changes, mitigating structural configuration anomalies and runtime environment drifts by 40%.</li>
-                        <li><strong>Security & Identity Automation:</strong>  Standardized zero-trust infrastructure paradigms by engineering automated SSL/TLS public key cryptography lifecycle rotations (Venafi/Sectigo API wrappers), mitigating 100% of expiry-induced system outages.</li>
-                        <li><strong>Traffic & Edge Engineering:</strong> Built a cross-platform integration engine unifying edge routing states between legacy F5 load balancers and Cloudflare Enterprise DNS setups, automating away 80% of routine technical interventions.</li>
-                        <li><strong>High Availability & SRE:</strong> Managed multi-region cluster deployment topologies incorporating automated cross-region failover protocols, consistently meeting an enterprise-grade 99.95% global system availability SLA.</li>
-                        <li><strong>Telemetry:</strong> Co-authored intelligent automated webhook handler scripts (Python/PowerShell) bound to Grafana and centralized alerting layers, dropping production Mean Time to Resolution (MTTR) by 30%.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Showcase -->
-        <section id="projects">
-            <h2 class="sec-title">Featured Infrastructure Projects</h2>
-            <div class="project-cards">
-                
-                <!-- Project 1: Cloudflare Zone Engine -->
-                <div class="project-card">
-                    <h3>🛠️ Automated Edge Zone Provisioning Engine</h3>
-                    <ul style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">
-                        <li>Orchestic and navigated the massive migration of 2000+ business critical root domains from legacy on-premises F5 nameservers to Cloudflare enterprise utilizing automated pipeline scripts</li>
-                        <li>Executed global cutover   workflows with absolute zero down-time or business disruption, resulting in a 95% performance speedup in global edge routing and DNS propagation latencies.</li>      
-                        <li>Coded and compiled an automated DNS lifecycle configuration manager by writing custom API integration modules directly inside native infrastructure pipelines.</li>
-                        <li>Retrieved over 30+ engineering hours per month by transiting configuration work to deterministic, automated validation framework.</li>
-                    </ul>
-                    <div style="color: var(--accent-cyan); font-weight: 600; font-size: 0.9rem; margin-bottom: 15px;">
-                        📈 Result: Reclaimed over 30+ engineering hours per month.
-                    </div>
-                    <div class="tag-pool tag-pool-project">
-                        <span class="tag">PowerShell</span>
-                        <span class="tag">PowerShell</span>
-                        <span class="tag">Azure Pipelines</span>
-                        <span class="tag">Cloudflare API</span>
-                    </div>
-                </div>
-
-                <!-- Project 2: IIS Web Server Automation -->
-                <div class="project-card">
-                    <h3>⚙️ Automated IIS Web Server Lifecycle Management System</h3>
-                    <ul style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">
-                        <li>Engineered a production-ready PowerShell automation module leveraging WebAdministration controllers to programmatically provision, modify, and teardown multi-tenant IIS websites and application pools.</li>
-                        <li>Designed idempotent setup-and-deletion handlers that auto-verify system dependencies, bind SSL/TLS host headers, and cleanly recycle directory resources.</li>
-                    </ul>
-                    <div style="color: var(--accent-cyan); font-weight: 600; font-size: 0.9rem; margin-bottom: 15px;">
-                        📈 Result: Eliminated 95% of legacy manual administration drift on Windows Server instances.
-                    </div>
-                    <div class="tag-pool tag-pool-project">
-                        <span class="tag">PowerShell</span>
-                        <span class="tag">IIS Web Server</span>
-                        <span class="tag">Windows Server</span>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Certifications Track with Dynamic Microsoft/HashiCorp Links -->
-        <section id="certs">
-            <h2 class="sec-title">Certifications</h2>
-            <div class="cert-grid">
-                
-                <!-- AZ-400 Certification Card Link -->
-                <a href="https://learn.microsoft.com/api/credentials/share/en-us/IllanghkumaranThiruvalluvan-6157/E68301697B9F7789?sharingId=20DAB342DDD29E5A" target="_blank" class="cert-link-wrapper">
-                    <div class="cert-card">
-                        <span style="font-size: 1.3rem;">🥇</span>
-                        <div>
-                            <div style="color:#fff; font-weight:600; font-size: 0.95rem;">Microsoft DevOps Solutions</div>
-                            <div style="color:var(--text-muted); font-size:0.8rem;">AZ-400 Certification</div>
-                        </div>
-                        <div class="cert-verify-badge">Verify ↗</div>
-                    </div>
-                </a>
-
-                <!-- AZ-104 Certification Card Link -->
-                <a href="https://learn.microsoft.com/api/credentials/share/en-us/IllanghkumaranThiruvalluvan-6157/1B06A719060ED83E?sharingId=20DAB342DDD29E5A" target="_blank" class="cert-link-wrapper">
-                    <div class="cert-card">
-                        <span style="font-size: 1.3rem;">🥈</span>
-                        <div>
-                            <div style="color:#fff; font-weight:600; font-size: 0.95rem;">Azure Administrator</div>
-                            <div style="color:var(--text-muted); font-size:0.8rem;">AZ-104 Certification</div>
-                        </div>
-                        <div class="cert-verify-badge">Verify ↗</div>
-                    </div>
-                </a>
-
-                <!-- PL-300 Certification Card Link -->
-                <a href="https://learn.microsoft.com/api/credentials/share/en-us/IllanghkumaranThiruvalluvan-6157/E0CE98BFDF20269?sharingId=20DAB342DDD29E5A" target="_blank" class="cert-link-wrapper">
-                    <div class="cert-card">
-                        <span style="font-size: 1.3rem;">🥉</span>
-                        <div>
-                            <div style="color:#fff; font-weight:600; font-size: 0.95rem;">Power BI Data Analyst</div>
-                            <div style="color:var(--text-muted); font-size:0.8rem;">PL-300 Certification</div>
-                        </div>
-                        <div class="cert-verify-badge">Verify ↗</div>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- Global Recruitment Funnel -->
-        <section id="contact">
-            <div class="recruiter-panel">
-                <h2>Optimize Your Infrastructure Pipeline</h2>
-                <p>
-                    Looking to scale your Kubernetes footprint, automate infrastructure deployment bottlenecks, or enforce robust security controls? Let's connect immediately.
-                </p>
-                <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
-                    <a href="mailto:illangh.thiru@gmail.com?subject=Schedule Technical Interview - Cloud Services Talent&body=Hi Illanghkumaran,%0D%0A%0D%0AWe love your cloud portfolio. We would like to sync up and block calendar time for a technical screening round regarding open DevOps positions here.%0D%0A%0D%0ABest," class="btn-primary">
-                        📬 Schedule An Interview Loop
-                    </a>
-                </div>
-                <div style="margin-top: 20px; font-family: monospace; font-size: 0.85rem; color: var(--accent-cyan);">
-                    Direct Dial: +91-7402-617-608 or <a href="https://wa.me/917402617608" target="_blank">whatsapp</a>
-                </div>
-            </div>
-        </section>
-
+<main id="top">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="award"><i></i>Top Performer Award, Tata Consultancy Services</div>
+      <h1>Illanghkumaran Thiruvalluvan</h1>
+      <p class="role">Cloud Infrastructure &amp; Automation Engineer</p>
+      <p class="lede">I design, automate and run enterprise cloud platforms. Over 6 years at Tata Consultancy Services, I have delivered 50+ multi-tier environments, moved legacy applications to Kubernetes and kept production at 99.95% availability.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:illangh.thiru@gmail.com?subject=Interview%20Request%20for%20Illanghkumaran&body=Hi%20Illanghkumaran,%0D%0A%0D%0AWe%20reviewed%20your%20profile%20and%20would%20like%20to%20schedule%20a%20technical%20interview.%0D%0A%0D%0ABest%20regards,">Schedule an interview</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/illanghkumaranthiruvalluvan/" target="_blank" rel="noopener">View LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/thiruvalluvanillanghkumaran" target="_blank" rel="noopener">View GitHub</a>
+      </div>
     </div>
+    <div class="portrait">
+      <div class="frame"><img src="image.jpg" alt="Portrait of Illanghkumaran Thiruvalluvan" onerror="this.parentNode.textContent='IT'"></div>
+      <div class="status"><b>99.95%</b>production uptime</div>
+    </div>
+  </div>
+</div>
 
-    <footer>
-        Illanghkumaran Thiruvalluvan &copy; 2026 | Verified Portfolio Profile
-    </footer>
+<div class="metrics" aria-label="Key results">
+  <div class="wrap">
+    <div class="metric"><b>6+ yrs</b><span>Enterprise cloud engineering</span></div>
+    <div class="metric"><b>50+</b><span>Multi-tier cloud environments built</span></div>
+    <div class="metric"><b>-75%</b><span>Infrastructure provisioning time</span></div>
+    <div class="metric"><b>-15%</b><span>Cloud overhead cost</span></div>
+  </div>
+</div>
 
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="head" style="margin-bottom:24px"><h2>Infrastructure that ships faster and fails less</h2></div>
+      <p>I build the platform layer that engineering teams depend on: reusable Terraform blueprints, declarative CI/CD, GitOps change control and automated certificate and DNS management.</p>
+      <p>My work is measured in outcomes: shorter deployments, fewer incidents, lower cloud spend and zero-downtime migrations across thousands of production domains.</p>
+      <p>I am looking for senior DevOps, Platform Engineering or Site Reliability roles where I can own cloud architecture at scale.</p>
+    </div>
+    <div class="offer">
+      <div><h3>Platform engineering</h3><p>Cloud-agnostic Terraform modules and Kubernetes platforms teams can self-serve.</p></div>
+      <div><h3>Delivery automation</h3><p>Deployment cycles cut from 2 hours to 15 minutes with YAML pipelines.</p></div>
+      <div><h3>Reliability and security</h3><p>Multi-region failover, automated TLS rotation and zero expiry-related outages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills">
+  <div class="wrap">
+    <div class="head"><h2>Core competencies</h2><p>The tools I use daily in production.</p></div>
+    <div class="skill-cols">
+      <div>
+        <h3>Cloud and architecture</h3>
+        <ul class="chips"><li>Kubernetes (AKS)</li><li>Multi-cloud infrastructure</li><li>Hybrid integration</li><li>Systems architecture</li><li>App Services</li></ul>
+      </div>
+      <div>
+        <h3>DevOps and IaC</h3>
+        <ul class="chips"><li>Terraform</li><li>GitOps</li><li>Azure Pipelines</li><li>GitHub Actions</li><li>Docker</li><li>PowerShell</li><li>Python</li></ul>
+      </div>
+      <div>
+        <h3>Security and systems</h3>
+        <ul class="chips"><li>Cloudflare WAF</li><li>IIS web server</li><li>Venafi / Sectigo PKI</li><li>Grafana</li><li>Windows Server</li><li>Log Analytics</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Professional experience</h2></div>
+    <article class="role-card">
+      <div class="role-top">
+        <div>
+          <h3>Platform &amp; Infrastructure Automation Engineer</h3>
+          <p>Tata Consultancy Services, Chennai, India</p>
+        </div>
+        <span class="when">Feb 2020 to present</span>
+      </div>
+      <div class="wins">
+        <div class="win"><div class="n">50+</div><h4>Cloud infrastructure engineering</h4><p>Provisioned modular, multi-tier environments from reusable cloud-agnostic Terraform blueprints, cutting delivery time by 75%.</p></div>
+        <div class="win"><div class="n">15+</div><h4>Kubernetes migration</h4><p>Moved legacy on-premises applications to managed Kubernetes. HPA baselines absorb 200% traffic spikes with no degradation, and API response time improved 20%.</p></div>
+        <div class="win"><div class="n">2h → 15m</div><h4>CI/CD pipeline design</h4><p>Automated end-to-end YAML pipelines for microservices, an 87.5% reduction in deployment time.</p></div>
+        <div class="win"><div class="n">-40%</div><h4>GitOps governance</h4><p>Enforced pull-request-driven changes, reducing configuration anomalies and environment drift.</p></div>
+        <div class="win"><div class="n">100%</div><h4>Security automation</h4><p>Built Venafi and Sectigo API wrappers that automate SSL/TLS rotation and eliminate expiry-related outages.</p></div>
+        <div class="win"><div class="n">-80%</div><h4>Edge and traffic engineering</h4><p>Integrated legacy F5 load balancers with Cloudflare Enterprise DNS, automating routine interventions.</p></div>
+        <div class="win"><div class="n">99.95%</div><h4>High availability and SRE</h4><p>Ran multi-region cluster topologies with automated cross-region failover to meet the global availability SLA.</p></div>
+        <div class="win"><div class="n">-30%</div><h4>Telemetry and incident response</h4><p>Co-authored Python and PowerShell webhook handlers on Grafana alerting, lowering mean time to resolution.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="projects" class="skills">
+  <div class="wrap">
+    <div class="head"><h2>Featured infrastructure projects</h2></div>
+    <div class="proj">
+      <article class="card">
+        <h3>Automated edge zone provisioning engine</h3>
+        <ul>
+          <li>Led the migration of 2,000+ business-critical root domains from legacy on-premises F5 nameservers to Cloudflare Enterprise using automated pipeline scripts.</li>
+          <li>Completed the global cutover with zero downtime and a 95% improvement in edge routing and DNS propagation latency.</li>
+          <li>Built an automated DNS lifecycle manager with custom API modules inside native pipelines.</li>
+        </ul>
+        <div class="result">Result: 30+ engineering hours saved every month</div>
+        <ul class="chips"><li>PowerShell</li><li>Azure Pipelines</li><li>Cloudflare API</li></ul>
+      </article>
+      <article class="card">
+        <h3>IIS web server lifecycle management system</h3>
+        <ul>
+          <li>Engineered a production-ready PowerShell module using WebAdministration to provision, modify and remove multi-tenant IIS sites and application pools.</li>
+          <li>Designed idempotent setup and teardown handlers that verify dependencies, bind SSL/TLS host headers and clean up directory resources.</li>
+        </ul>
+        <div class="result">Result: 95% of manual administration drift eliminated</div>
+        <ul class="chips"><li>PowerShell</li><li>IIS</li><li>Windows Server</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="head"><h2>Certifications</h2><p>Each credential can be verified on Microsoft Learn.</p></div>
+    <div class="certs">
+      <a class="cert" href="https://learn.microsoft.com/api/credentials/share/en-us/IllanghkumaranThiruvalluvan-6157/E68301697B9F7789?sharingId=20DAB342DDD29E5A" target="_blank" rel="noopener"><small>AZ-400</small><h3>Microsoft DevOps Solutions</h3><span>Verify credential</span></a>
+      <a class="cert" href="https://learn.microsoft.com/api/credentials/share/en-us/IllanghkumaranThiruvalluvan-6157/1B06A719060ED83E?sharingId=20DAB342DDD29E5A" target="_blank" rel="noopener"><small>AZ-104</small><h3>Azure Administrator</h3><span>Verify credential</span></a>
+      <a class="cert" href="https://learn.microsoft.com/api/credentials/share/en-us/IllanghkumaranThiruvalluvan-6157/E0CE98BFDF20269?sharingId=20DAB342DDD29E5A" target="_blank" rel="noopener"><small>PL-300</small><h3>Power BI Data Analyst</h3><span>Verify credential</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Let's talk about your infrastructure roadmap</h2>
+      <p>Scaling Kubernetes, removing deployment bottlenecks or tightening security controls? I am open to senior DevOps, Platform and SRE opportunities. Send a note and I will reply quickly.</p>
+    </div>
+    <div class="reach">
+      <a class="btn primary" href="mailto:illangh.thiru@gmail.com?subject=Schedule%20Technical%20Interview&body=Hi%20Illanghkumaran,%0D%0A%0D%0AWe%20would%20like%20to%20schedule%20a%20technical%20screening%20for%20an%20open%20role.%0D%0A%0D%0ABest%20regards,">Email illangh.thiru@gmail.com</a>
+      <a class="btn ghost" href="https://wa.me/917402617608" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a class="btn ghost" href="tel:+917402617608">Call +91 7402 617 608</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Illanghkumaran Thiruvalluvan</span>
+    <span><a href="https://www.linkedin.com/in/illanghkumaranthiruvalluvan/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/thiruvalluvanillanghkumaran" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatPanel">💬 Chat with me</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat assistant">
+  <div class="chat-head">
+    <div><strong>Illanghkumaran's assistant</strong><small>Ask about skills, experience or hiring</small></div>
+    <button id="chatClose" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="quick" id="chatQuick"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Type your question" aria-label="Your message" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+(function(){
+  var EMAIL="illangh.thiru@gmail.com", PHONE="+91 7402 617 608";
+  var fab=document.getElementById("chatFab"), panel=document.getElementById("chatPanel"),
+      log=document.getElementById("chatLog"), quick=document.getElementById("chatQuick"),
+      form=document.getElementById("chatForm"), input=document.getElementById("chatInput");
+  var leaving=false, started=false;
+
+  var QUICK=["Top skills","Experience","Key achievements","Certifications","Contact him","Leave a message"];
+
+  var KB=[
+    {k:["skill","tech","stack","tool","terraform","kubernetes","aks","docker","python","powershell"],
+     a:"His core skills:\n• Cloud: Kubernetes (AKS), multi-cloud, hybrid integration, App Services\n• DevOps and IaC: Terraform, GitOps, Azure Pipelines, GitHub Actions, Docker, PowerShell, Python\n• Security and systems: Cloudflare WAF, Venafi/Sectigo PKI, IIS, Grafana, Windows Server, Log Analytics"},
+    {k:["experience","work","tcs","tata","company","career","job","role","year"],
+     a:"He has 6+ years at Tata Consultancy Services (Chennai) since Feb 2020 as a Platform & Infrastructure Automation Engineer. He builds cloud environments with Terraform, migrates apps to Kubernetes, automates CI/CD and runs multi-region high-availability setups."},
+    {k:["achievement","result","impact","metric","accomplish","award","performer","highlight"],
+     a:"Key results:\n• 50+ multi-tier cloud environments, 75% faster provisioning\n• Deployments cut from 2 hours to 15 minutes\n• 99.95% availability across regions\n• 15% lower cloud overhead\n• 2,000+ domains migrated to Cloudflare with zero downtime\n• Top Performer Award at TCS"},
+    {k:["cert","az-400","az400","az-104","az104","pl-300","microsoft","azure"],
+     a:"Certifications:\n• Microsoft DevOps Solutions (AZ-400)\n• Azure Administrator (AZ-104)\n• Power BI Data Analyst (PL-300)\nEach can be verified on Microsoft Learn from the Certifications section."},
+    {k:["project","cloudflare","dns","f5","iis"],
+     a:"Two featured projects:\n1. Edge zone provisioning engine: migrated 2,000+ root domains from F5 to Cloudflare with zero downtime and saved 30+ engineering hours a month.\n2. IIS lifecycle management system: a PowerShell module that removed 95% of manual administration drift."},
+    {k:["kubernetes","k8s","migrat","autoscal","hpa"],
+     a:"He migrated 15+ legacy on-premises applications to managed Kubernetes, with autoscaling that handles 200% traffic spikes without degradation and 20% faster API responses."},
+    {k:["security","ssl","tls","certificate","venafi","sectigo"],
+     a:"He automated SSL/TLS certificate rotation through Venafi and Sectigo APIs, which removed all expiry-related outages."},
+    {k:["contact","email","mail","phone","call","reach","whatsapp","number","linkedin","github"],
+     a:"You can reach him at:\n• Email: "+EMAIL+"\n• Phone/WhatsApp: "+PHONE+"\n• LinkedIn: linkedin.com/in/illanghkumaranthiruvalluvan\n• GitHub: github.com/thiruvalluvanillanghkumaran"},
+    {k:["hire","hiring","interview","opening","opportunit","vacancy","recruit","available","join"],
+     a:"He is open to senior DevOps, Platform Engineering and SRE roles. To schedule an interview, email "+EMAIL+" or choose \"Leave a message\" below."},
+    {k:["salary","ctc","package","compensation","pay","expect"],
+     a:"He prefers to discuss compensation directly. Please send the role details to "+EMAIL+" and he will reply."},
+    {k:["notice","relocat","remote","location","where","chennai"],
+     a:"He is based in Chennai, India. For notice period, relocation or remote options, please ask him directly at "+EMAIL+"."},
+    {k:["hello","hi","hey","good morning","good evening"],
+     a:"Hello! Ask me about his skills, experience, projects or how to contact him."}
+  ];
+  var FALLBACK="I don't have a confident answer to that. You can ask about skills, experience, achievements, certifications or contact details, or choose \"Leave a message\" and he will reply himself.";
+
+  function add(text,who){
+    var d=document.createElement("div"); d.className="msg "+who; d.textContent=text;
+    log.appendChild(d); log.scrollTop=log.scrollHeight; return d;
+  }
+  function reply(q){
+    var s=q.toLowerCase(), best=null, score=0;
+    KB.forEach(function(e){
+      var n=0; e.k.forEach(function(w){ if(s.indexOf(w)>-1) n++; });
+      if(n>score){score=n;best=e;}
+    });
+    return best?best.a:FALLBACK;
+  }
+  function openMail(text){
+    var url="mailto:"+EMAIL+"?subject="+encodeURIComponent("Message from portfolio chat")+"&body="+encodeURIComponent(text);
+    window.location.href=url;
+  }
+  function handle(text){
+    text=text.trim(); if(!text) return;
+    add(text,"me");
+    if(leaving){
+      leaving=false;
+      add("Thanks. Your email app will open with your message ready to send to "+EMAIL+".","bot");
+      setTimeout(function(){openMail(text);},600);
+      return;
+    }
+    if(/leave a message|message him|send a message/i.test(text)){
+      leaving=true;
+      add("Sure. Type your message, including your name, company and the role, and I will prepare an email to him.","bot");
+      return;
+    }
+    setTimeout(function(){add(reply(text),"bot");},350);
+  }
+  function open(){
+    panel.classList.add("open"); fab.setAttribute("aria-expanded","true");
+    if(!started){
+      started=true;
+      add("Hi! I'm Illanghkumaran's assistant. How can I help you today?","bot");
+      QUICK.forEach(function(q){
+        var b=document.createElement("button"); b.type="button"; b.textContent=q;
+        b.onclick=function(){handle(q);}; quick.appendChild(b);
+      });
+    }
+    input.focus();
+  }
+  function close(){ panel.classList.remove("open"); fab.setAttribute("aria-expanded","false"); fab.focus(); }
+  fab.onclick=function(){ panel.classList.contains("open")?close():open(); };
+  document.getElementById("chatClose").onclick=close;
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&panel.classList.contains("open")) close(); });
+  form.onsubmit=function(e){ e.preventDefault(); var v=input.value; input.value=""; handle(v); };
+})();
+</script>
 </body>
 </html>
